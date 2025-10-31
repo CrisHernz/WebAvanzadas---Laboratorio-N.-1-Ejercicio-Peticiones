@@ -4,7 +4,7 @@ import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html'
+  templateUrl: './dashboard.component.html',
 })
 export class DashboardComponent {
   user: string | null = '';
@@ -15,6 +15,10 @@ export class DashboardComponent {
 
   irClientes() {
     this.router.navigate(['/clientes']);
+  }
+
+  irProductos() {
+    this.router.navigate(['/productos']);
   }
 
   logout() {

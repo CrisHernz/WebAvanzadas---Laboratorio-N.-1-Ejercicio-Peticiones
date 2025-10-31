@@ -1,6 +1,249 @@
-.clientes{max-width:900px;margin:30px auto;padding:10px}
-.form{display:flex;gap:8px;margin-bottom:12px}
-input{padding:8px;border-radius:4px;border:1px solid #ccc}
-button{padding:6px 10px;border-radius:4px;background:#388e3c;color:#fff;border:none;cursor:pointer}
-table{border-collapse:collapse}
-td,th{padding:6px 8px}
+.clientes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  animation: slideDown 0.5s ease-out;
+}
+
+.page-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.page-header .subtitle {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.back-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 20px !important;
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  color: #4a5568 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  font-family: inherit !important;
+  text-decoration: none !important;
+  min-height: auto !important;
+  line-height: normal !important;
+}
+
+.back-btn:hover {
+  background: #f7fafc !important;
+  border-color: #cbd5e0 !important;
+  transform: translateX(-5px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.form-card,
+.table-card,
+.empty-card {
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+mat-card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  margin: -16px -16px 20px -16px;
+  border-radius: 4px 4px 0 0;
+}
+
+mat-card-title h2,
+mat-card-title h3 {
+  margin: 0;
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.cliente-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 250px;
+}
+
+.form-field.full-width {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Estilos para la tabla */
+.clientes-table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.clientes-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+}
+
+.clientes-table td,
+.clientes-table th {
+  padding: 12px 8px;
+}
+
+.clientes-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Loading State */
+.loading-state {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.loading-state mat-spinner {
+  margin: 0 auto 20px;
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.empty-state mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.empty-state .subtitle {
+  font-size: 14px;
+  color: #999;
+}
+
+/* Responsive - matching productos */
+@media (max-width: 768px) {
+  .clientes-container {
+    padding: 10px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .back-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-field {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
+}
+
+/* Animaciones */
+mat-card {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Colores de Material */
+.mat-mdc-raised-button.mat-primary {
+  background-color: #667eea !important;
+}
+
+.mat-mdc-raised-button.mat-warn {
+  background-color: #f56565 !important;
+}

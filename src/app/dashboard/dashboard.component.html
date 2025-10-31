@@ -1,7 +1,105 @@
-<div class="dash">
-  <h2>Bienvenido {{ user }}</h2>
-  <div class="actions">
-    <button (click)="irClientes()">Gestión de Clientes</button>
-    <button (click)="logout()">Cerrar sesión</button>
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div class="welcome-section">
+      <h1>👋 ¡Bienvenido, {{ user }}!</h1>
+      <p class="subtitle">Panel de Control - Sistema de Gestión</p>
+    </div>
+    <button class="logout-btn" (click)="logout()">
+      <span class="icon">🚪</span>
+      <span>Cerrar Sesión</span>
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-section">
+    <h2 class="section-title">Módulos del Sistema</h2>
+
+    <!-- Módulos Disponibles -->
+    <div class="modules-grid">
+      <!-- Botón de Clientes -->
+      <button class="module-button available" (click)="irClientes()">
+        <div class="button-icon">
+          <span>👥</span>
+        </div>
+        <div class="button-content">
+          <h3>Clientes</h3>
+          <p>Gestionar información de clientes</p>
+        </div>
+        <div class="button-arrow">→</div>
+      </button>
+
+      <!-- Botón de Productos -->
+      <button class="module-button available" (click)="irProductos()">
+        <div class="button-icon">
+          <span>📦</span>
+        </div>
+        <div class="button-content">
+          <h3>Productos</h3>
+          <p>Administrar catálogo y precios</p>
+        </div>
+        <div class="button-arrow">→</div>
+      </button>
+
+      <!-- Botón de Ventas (Deshabilitado) -->
+      <button class="module-button disabled" disabled>
+        <div class="button-icon">
+          <span>�</span>
+        </div>
+        <div class="button-content">
+          <h3>Ventas</h3>
+          <p>Próximamente disponible</p>
+        </div>
+        <div class="button-status">🔒</div>
+      </button>
+
+      <!-- Botón de Reportes (Deshabilitado) -->
+      <button class="module-button disabled" disabled>
+        <div class="button-icon">
+          <span>📊</span>
+        </div>
+        <div class="button-content">
+          <h3>Reportes</h3>
+          <p>Estadísticas y análisis</p>
+        </div>
+        <div class="button-status">🔒</div>
+      </button>
+
+      <!-- Botón de Inventario (Deshabilitado) -->
+      <button class="module-button disabled" disabled>
+        <div class="button-icon">
+          <span>📋</span>
+        </div>
+        <div class="button-content">
+          <h3>Inventario</h3>
+          <p>Control de stock</p>
+        </div>
+        <div class="button-status">🔒</div>
+      </button>
+
+      <!-- Botón de Configuración (Deshabilitado) -->
+      <button class="module-button disabled" disabled>
+        <div class="button-icon">
+          <span>⚙️</span>
+        </div>
+        <div class="button-content">
+          <h3>Configuración</h3>
+          <p>Ajustes del sistema</p>
+        </div>
+        <div class="button-status">🔒</div>
+      </button>
+    </div>
+
+    <!-- Información adicional -->
+    <div class="info-section">
+      <div class="info-card">
+        <h4>Funcionalidades Disponibles</h4>
+        <ul>
+          <li>✅ Gestión de clientes</li>
+          <li>✅ Administración de productos</li>
+          <li>🔄 Más módulos en desarrollo...</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
